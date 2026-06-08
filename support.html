@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Support — DueBell</title>
+<meta name="description" content="Help and contact for DueBell, automatic service reminders for Jobber.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--amber:#d98a1f;--amber-d:#b8721a;--ink:#1a2530;--slate:#5b6676;--line:#ececec;--soft:#faf6ef}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Inter',system-ui,sans-serif;color:var(--ink);line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--amber)}
+  .wrap{max-width:780px;margin:0 auto;padding:0 22px}
+  header{border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px;max-width:1080px;margin:0 auto;padding:0 22px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;text-decoration:none;color:var(--ink)}
+  .brand .ico{width:34px;height:34px;border-radius:9px}.brand .amber{color:var(--amber)}
+  .doc{padding:50px 0 70px}
+  h1{font-size:34px;letter-spacing:-.5px;margin:0 0 6px}
+  .sub{color:var(--slate);font-size:16px;margin-bottom:30px}
+  .contact{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:36px}
+  .contact a.btn{display:inline-block;background:var(--amber);color:#fff;font-weight:600;padding:11px 18px;border-radius:10px;text-decoration:none;margin-top:8px}
+  .contact a.btn:hover{background:var(--amber-d)}
+  h2{font-size:19px;margin:30px 0 8px}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--amber-d);font-size:22px}details[open] summary::after{content:"–"}
+  details p{margin:10px 0 0;color:#2a3744;font-size:15px}
+  footer{border-top:1px solid var(--line);padding:30px 0;color:var(--slate);font-size:13.5px}
+  .flinks{display:flex;gap:20px;flex-wrap:wrap}.flinks a{color:var(--slate);text-decoration:none}.flinks a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="/"><svg class="ico" viewBox="0 0 384 384" aria-hidden="true"><rect width="384" height="384" rx="84" fill="#d98a1f"/><path d="M251.2 73.1A140 140 0 1 1 132.8 73.1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="18" stroke-linecap="round"/><polygon points="152.7,63.8 132.9,87.4 121.9,63.8" fill="#fff" fill-opacity=".5"/><g fill="#fff"><circle cx="192" cy="120" r="13"/><path d="M192 132C156 132 150 166 150 196 150 222 143 238 132 248L252 248C241 238 234 222 234 196 234 166 228 132 192 132Z"/><circle cx="192" cy="266" r="14"/></g></svg>Due<span class="amber">Bell</span></a>
+    <a href="index.html" style="color:var(--slate);text-decoration:none;font-size:14px;font-weight:500">← Back to site</a>
+  </div>
+</header>
+
+<div class="wrap doc">
+  <h1>Support</h1>
+  <div class="sub">We're a small team and we answer every message. Most replies come within one business day.</div>
+
+  <div class="contact">
+    <strong>Email us</strong>
+    <p style="margin:6px 0 0;color:#2a3744">Tell us your Jobber business name and what's happening, and we'll sort it out.</p>
+    <a class="btn" href="mailto:support@duebell.com">support@duebell.com</a>
+  </div>
+
+  <h2>Getting started</h2>
+  <details><summary>How do I install DueBell?</summary><p>Find DueBell in the Jobber App Marketplace and click Connect, then approve access. Set your service cadences (for example, "annual tune-up") and DueBell starts watching for customers who are due. Your 14-day free trial begins at connection.</p></details>
+  <details><summary>How do I set service cadences?</summary><p>In your DueBell dashboard, choose how often each service type should recur — annually, every 11 months, seasonally, and so on. You can also override the cadence for an individual customer.</p></details>
+  <details><summary>When do reminders go out?</summary><p>DueBell checks daily. When a customer reaches their due window and has no future visit already booked, it sends one reminder email with a booking link. It won't remind the same customer twice for the same cycle.</p></details>
+
+  <h2>Billing</h2>
+  <details><summary>How does the free trial work?</summary><p>You get 14 days free. If you don't cancel before it ends, your selected plan begins. You can change or cancel your plan anytime from billing settings.</p></details>
+  <details><summary>How do I cancel?</summary><p>Open your DueBell billing settings and cancel — it takes effect at the end of the current period, and you can keep using DueBell until then. You can also just disconnect the app in Jobber.</p></details>
+
+  <h2>Data &amp; privacy</h2>
+  <details><summary>What can DueBell see in my Jobber account?</summary><p>Only your clients, their contact details, and their visit history — used to decide who's due — plus the ability to create a booking request when a customer responds. It never accesses invoices, payments, or pricing. See our <a href="privacy.html">Privacy Policy</a>.</p></details>
+  <details><summary>How do I remove my data?</summary><p>Disconnect DueBell from Jobber, or email us. We delete or anonymize your associated data within 30 days, except limited records we must keep for legal or accounting reasons.</p></details>
+
+  <h2>Troubleshooting</h2>
+  <details><summary>A reminder didn't send</summary><p>The most common reasons: the customer already had a future visit scheduled (DueBell suppresses those), they were already reminded this cycle, or their record has no email address. Email us your business name and the customer in question and we'll check the logs.</p></details>
+  <details><summary>Reminders are going to spam</summary><p>Deliverability improves once your sending domain is verified. If you're seeing this, email us — we'll help confirm your setup.</p></details>
+</div>
+
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center">
+    <div>© <span id="yr"></span> DueBell · a Casting Karma LLC product</div>
+    <div class="flinks"><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>

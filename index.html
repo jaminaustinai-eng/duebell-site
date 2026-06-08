@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DueBell — Automatic Service Reminders for Jobber</title>
+<meta name="description" content="DueBell watches each customer's last visit and automatically sends a friendly 'your service is due' reminder with a one-tap booking link straight into Jobber. Recover lapsed customers on autopilot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --amber:#d98a1f; --amber-d:#b8721a; --ink:#1a2530; --slate:#5b6676;
+    --bg:#ffffff; --soft:#faf6ef; --line:#ececec; --green:#1f7a3d; --greenbg:#e9f5ee;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:'Inter',system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  .btn{display:inline-block;background:var(--amber);color:#fff;font-weight:600;padding:13px 22px;border-radius:11px;font-size:15px;transition:.15s;border:none;cursor:pointer}
+  .btn:hover{background:var(--amber-d)}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{border-color:var(--ink);background:transparent}
+  /* header */
+  header{position:sticky;top:0;background:rgba(255,255,255,.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+  .brand .ico{width:34px;height:34px;border-radius:9px;display:block}
+  .brand .amber{color:var(--amber)}
+  .navlinks{display:flex;align-items:center;gap:26px;font-size:14px;color:var(--slate);font-weight:500}
+  .navlinks a:hover{color:var(--ink)}
+  @media(max-width:760px){.navlinks{display:none}}
+  /* hero */
+  .hero{padding:74px 0 60px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+  @media(max-width:880px){.hero{grid-template-columns:1fr;padding:46px 0 40px}}
+  .pill{display:inline-flex;align-items:center;gap:7px;background:var(--soft);color:var(--amber-d);font-weight:600;font-size:12.5px;padding:6px 12px;border-radius:999px;margin-bottom:20px}
+  h1{font-size:46px;line-height:1.1;letter-spacing:-1px;margin:0 0 18px;font-weight:700}
+  @media(max-width:880px){h1{font-size:34px}}
+  .sub{font-size:18px;color:var(--slate);margin:0 0 28px;max-width:560px}
+  .ctas{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .trust{font-size:13px;color:var(--slate);margin-top:16px}
+  /* hero card mock */
+  .mock{background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .mockmail{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:0 6px 22px rgba(26,37,48,.06)}
+  .mockmail .from{font-size:12px;color:var(--slate);margin-bottom:8px}
+  .mockmail h4{margin:0 0 8px;font-size:15px}
+  .mockmail p{margin:0 0 14px;font-size:13.5px;color:var(--slate)}
+  .mockmail .cta{display:inline-block;background:var(--amber);color:#fff;font-weight:600;font-size:13px;padding:9px 15px;border-radius:9px}
+  .roibar{display:flex;align-items:center;justify-content:space-between;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px 15px}
+  .roibar .k{font-size:12px;color:var(--slate);font-weight:500}
+  .roibar .v{font-size:22px;font-weight:700;color:var(--green)}
+  /* sections */
+  section{padding:62px 0;border-top:1px solid var(--line)}
+  .eyebrow{color:var(--amber-d);font-weight:600;font-size:13px;letter-spacing:.4px;text-transform:uppercase;margin:0 0 10px}
+  h2{font-size:32px;letter-spacing:-.5px;margin:0 0 16px;font-weight:700}
+  @media(max-width:880px){h2{font-size:26px}}
+  .lead{font-size:17px;color:var(--slate);max-width:680px;margin:0 0 8px}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:36px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .n{width:30px;height:30px;border-radius:8px;background:var(--amber);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:14px;margin-bottom:14px}
+  .step h3{margin:0 0 7px;font-size:17px}
+  .step p{margin:0;font-size:14.5px;color:var(--slate)}
+  /* feature grid */
+  .feats{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:32px}
+  @media(max-width:760px){.feats{grid-template-columns:1fr}}
+  .feat{display:flex;gap:13px;align-items:flex-start}
+  .feat .dot{flex:0 0 22px;width:22px;height:22px;border-radius:6px;background:var(--greenbg);color:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;margin-top:2px}
+  .feat h3{margin:0 0 3px;font-size:16px}
+  .feat p{margin:0;font-size:14px;color:var(--slate)}
+  /* pricing */
+  .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+  @media(max-width:760px){.prices{grid-template-columns:1fr}}
+  .price{border:1px solid var(--line);border-radius:16px;padding:26px;background:#fff;position:relative}
+  .price.pop{border:2px solid var(--amber);box-shadow:0 10px 30px rgba(217,138,31,.12)}
+  .price .tag{position:absolute;top:-11px;left:24px;background:var(--amber);color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:999px}
+  .price .name{font-weight:600;font-size:15px;color:var(--slate)}
+  .price .amt{font-size:38px;font-weight:700;margin:8px 0 2px}
+  .price .amt span{font-size:15px;color:var(--slate);font-weight:500}
+  .price .cap{font-size:13.5px;color:var(--slate);margin-bottom:18px}
+  .price ul{list-style:none;padding:0;margin:0 0 22px;font-size:14px;color:var(--ink)}
+  .price li{padding:6px 0;border-bottom:1px solid var(--line);display:flex;gap:9px}
+  .price li::before{content:"✓";color:var(--green);font-weight:700}
+  .price .btn{width:100%;text-align:center}
+  /* faq */
+  .faq{margin-top:30px}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  summary{font-weight:600;font-size:16px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--amber-d);font-size:22px;font-weight:400}
+  details[open] summary::after{content:"–"}
+  details p{margin:12px 0 0;color:var(--slate);font-size:15px}
+  /* cta band */
+  .band{background:var(--ink);border-radius:20px;padding:48px;text-align:center;color:#fff;margin:20px 0}
+  .band h2{color:#fff;margin-bottom:12px}
+  .band p{color:#c5cdd6;font-size:17px;margin:0 0 26px}
+  .band .btn{background:var(--amber)}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:40px 0;color:var(--slate);font-size:13.5px}
+  .frow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+  .flinks{display:flex;gap:22px}
+  .flinks a:hover{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">
+      <svg class="ico" viewBox="0 0 384 384" aria-hidden="true"><rect width="384" height="384" rx="84" fill="#d98a1f"/><path d="M251.2 73.1A140 140 0 1 1 132.8 73.1" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="18" stroke-linecap="round"/><polygon points="152.7,63.8 132.9,87.4 121.9,63.8" fill="#fff" fill-opacity=".5"/><g fill="#fff"><circle cx="192" cy="120" r="13"/><path d="M192 132C156 132 150 166 150 196 150 222 143 238 132 248L252 248C241 238 234 222 234 196 234 166 228 132 192 132Z"/><circle cx="192" cy="266" r="14"/></g></svg>
+      Due<span class="amber">Bell</span>
+    </a>
+    <nav class="navlinks">
+      <a href="#how">How it works</a>
+      <a href="#why">Why DueBell</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="btn" href="#pricing">Start free trial</a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="hero">
+    <div>
+      <span class="pill">● Built for Jobber · works in the background</span>
+      <h1>Your customer's service is due. DueBell tells them — automatically.</h1>
+      <p class="sub">DueBell watches each customer's last visit and sends a friendly "your service is due" reminder the moment their next one comes up — with a one-tap booking link that drops the job straight into Jobber.</p>
+      <div class="ctas">
+        <a class="btn" href="#pricing">Start 14-day free trial</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="trust">No credit card to start · Connects to Jobber in one click · Email reminders included</div>
+    </div>
+    <div class="mock">
+      <div class="mockmail">
+        <div class="from">From: Northside Heating &amp; Air</div>
+        <h4>It's about time for your annual furnace tune-up 🔔</h4>
+        <p>Hi Dana — our records show your last service was about a year ago. Want us to take care of it before the cold sets in? Tap below and we'll get you on the schedule.</p>
+        <span class="cta">Book my service →</span>
+      </div>
+      <div class="roibar">
+        <span class="k">Revenue recovered this month</span>
+        <span class="v">$4,250</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<section id="problem">
+  <div class="wrap">
+    <p class="eyebrow">The gap</p>
+    <h2>Jobber reminds about <em>upcoming</em> jobs. Not the ones that should be.</h2>
+    <p class="lead">Jobber's built-in reminders work off jobs you've already booked. But the customers quietly slipping away are the ones with <strong>no next visit on the calendar</strong> — the annual tune-up that never got rebooked, the filter that's overdue. There's no native way to say "you're due" based on someone's <em>last</em> visit. So shops run manual spreadsheets, or lose the customer. DueBell closes exactly that gap.</p>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="eyebrow">How it works</p>
+    <h2>Set it once. It runs itself.</h2>
+    <p class="lead">Three steps, then DueBell quietly does the follow-up you never have time for.</p>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Connect Jobber</h3><p>One-click, secure OAuth connection. DueBell reads your clients and their visit history — nothing else.</p></div>
+      <div class="step"><div class="n">2</div><h3>Set your service cadences</h3><p>"Annual tune-up," "filter every 11 months," "pool open each spring." Pick per service type, or override per customer.</p></div>
+      <div class="step"><div class="n">3</div><h3>DueBell handles the rest</h3><p>It emails each customer when they're due, with a booking link that creates a Jobber request — and skips anyone already on the schedule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <p class="eyebrow">Why DueBell</p>
+    <h2>It pays for itself the first time it rebooks one customer.</h2>
+    <p class="lead">A single recovered tune-up usually covers months of subscription. Everything else is upside.</p>
+    <div class="feats">
+      <div class="feat"><div class="dot">✓</div><div><h3>Last-visit logic, not generic blasts</h3><p>Reminders fire on each customer's own schedule — the thing Jobber's tools can't do.</p></div></div>
+      <div class="feat"><div class="dot">✓</div><div><h3>Never double-books or annoys</h3><p>If a customer already has a future visit scheduled, DueBell stays quiet. No spam, ever.</p></div></div>
+      <div class="feat"><div class="dot">✓</div><div><h3>One-tap booking back into Jobber</h3><p>The "Book my service" button creates a request in your Jobber account automatically.</p></div></div>
+      <div class="feat"><div class="dot">✓</div><div><h3>A recovered-revenue dashboard</h3><p>See exactly how much business the reminders brought back — the ROI in plain dollars.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Simple, flat pricing. 14-day free trial.</h2>
+    <p class="lead">Priced by how many clients you have — never per message. Cancel anytime.</p>
+    <div class="prices">
+      <div class="price">
+        <div class="name">Starter</div>
+        <div class="amt">$29<span>/mo</span></div>
+        <div class="cap">Up to 500 clients</div>
+        <ul><li>Automatic service reminders</li><li>One-tap Jobber booking link</li><li>Recovered-revenue dashboard</li><li>Email support</li></ul>
+        <a class="btn" href="#get">Start free trial</a>
+      </div>
+      <div class="price pop">
+        <div class="tag">MOST POPULAR</div>
+        <div class="name">Growth</div>
+        <div class="amt">$49<span>/mo</span></div>
+        <div class="cap">Up to 2,000 clients</div>
+        <ul><li>Everything in Starter</li><li>Per-customer cadence overrides</li><li>Multiple service types</li><li>Priority support</li></ul>
+        <a class="btn" href="#get">Start free trial</a>
+      </div>
+      <div class="price">
+        <div class="name">Pro</div>
+        <div class="amt">$79<span>/mo</span></div>
+        <div class="cap">Unlimited clients</div>
+        <ul><li>Everything in Growth</li><li>Unlimited clients &amp; reminders</li><li>Early access to SMS (coming soon)</li><li>Priority support</li></ul>
+        <a class="btn" href="#get">Start free trial</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <p class="eyebrow">FAQ</p>
+    <h2>Questions, answered.</h2>
+    <div class="faq">
+      <details><summary>What data does DueBell access in my Jobber account?</summary><p>Only what's needed to send the right reminder: your clients, their contact info, and their visit history (dates). DueBell creates booking requests when a customer taps "Book my service." It never touches your invoices, payments, or pricing. You can disconnect anytime.</p></details>
+      <details><summary>Does it send texts or emails?</summary><p>DueBell launches with email reminders. SMS is on the roadmap (it requires carrier registration we're completing) and Pro subscribers get early access when it's ready.</p></details>
+      <details><summary>Will it accidentally remind customers who are already booked?</summary><p>No. If a customer already has a future visit on your Jobber calendar, DueBell suppresses the reminder. It also won't remind the same customer twice for the same service cycle.</p></details>
+      <details><summary>How does the booking link work?</summary><p>Each reminder includes a secure "Book my service" button. When the customer taps it, DueBell creates a work request in your Jobber account so it lands in your normal workflow.</p></details>
+      <details><summary>Which trades is this for?</summary><p>Any repeat-service business on Jobber — HVAC, plumbing, pool &amp; spa, water treatment, chimney, septic, irrigation, and more. If your customers need you on a recurring basis, DueBell keeps them coming back.</p></details>
+      <details><summary>Can I cancel anytime?</summary><p>Yes. There are no contracts. Start with a 14-day free trial; cancel whenever you like from your billing settings.</p></details>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="band" id="get">
+    <h2>Stop losing customers to "we forgot to call them."</h2>
+    <p>Connect Jobber and let DueBell bring them back — automatically.</p>
+    <a class="btn" href="https://secure.getjobber.com/app_marketplace">Add DueBell to Jobber</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap frow">
+    <div>© <span id="yr"></span> DueBell · a Casting Karma LLC product</div>
+    <div class="flinks">
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:support@duebell.com">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
